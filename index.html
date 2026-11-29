@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100d0b">
+<title>Govinda Koti | My Sankalpam</title>
+<style>
+:root{--gold:#e7c27b;--gold2:#b9893e;--cream:#f7edda;--muted:#c9bda9;--panel:rgba(22,18,15,.76);--line:rgba(231,194,123,.22)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#100d0b}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(8,7,7,.96) 0%,rgba(8,7,7,.82) 43%,rgba(8,7,7,.46) 100%),linear-gradient(0deg,rgba(8,7,7,.94),transparent 55%),url("govinda-background.png") center 18%/cover no-repeat;filter:saturate(.82)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 72% 30%,rgba(218,169,91,.13),transparent 38%),linear-gradient(120deg,transparent 55%,rgba(231,194,123,.035))}
+.wrap{width:min(1120px,calc(100% - 36px));margin:auto;padding:30px 0 54px}
+nav{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:4px 0 20px}
+.brand{display:flex;gap:12px;align-items:center;letter-spacing:.13em;text-transform:uppercase;font-size:12px;color:var(--gold)}
+.brand-mark{width:38px;height:38px;border:1px solid var(--gold2);border-radius:50%;display:grid;place-items:center;font-size:19px;background:rgba(231,194,123,.08)}
+.nav-note{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.hero{padding:62px 0 35px;max-width:650px}
+.eyebrow{color:var(--gold);letter-spacing:.28em;text-transform:uppercase;font-size:11px;font-weight:700}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(42px,7vw,76px);line-height:1.02;margin:17px 0 15px;text-shadow:0 5px 35px #000}
+h1 span{color:var(--gold)}
+.subtitle{color:#ded2bf;font-family:Georgia,serif;font-size:19px;line-height:1.6;margin:0;max-width:520px}
+.mantra{margin-top:23px;color:var(--gold);font-size:14px;letter-spacing:.09em}
+.panel{background:linear-gradient(135deg,rgba(31,25,20,.86),rgba(13,12,11,.82));border:1px solid var(--line);box-shadow:0 18px 60px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.045);backdrop-filter:blur(16px);border-radius:20px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:10px 0 16px}
+.stat{padding:23px 22px;min-height:130px}
+.stat-label{color:var(--muted);font-size:11px;letter-spacing:.15em;text-transform:uppercase}
+.stat-value{font-family:Georgia,serif;font-size:clamp(25px,3.2vw,36px);margin-top:15px;color:var(--gold);overflow-wrap:anywhere}
+.stat-sub{color:#b7a995;font-size:11px;margin-top:6px}
+.progress-panel{padding:23px 25px;margin-bottom:16px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+h2{font:500 21px Georgia,serif;margin:0}
+.percent{color:var(--gold);font-size:13px}
+.track{height:9px;background:rgba(255,255,255,.1);border-radius:30px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#9d6e2e,#f2d99b);border-radius:30px;box-shadow:0 0 18px rgba(231,194,123,.45);transition:width .45s}
+.progress-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:12px;gap:10px}
+.lower{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.section{padding:24px}
+.section p.hint{color:var(--muted);font-size:13px;line-height:1.5;margin:8px 0 18px}
+input{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(231,194,123,.25);border-radius:11px;padding:15px;color:white;font-size:16px;outline:none}
+input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(231,194,123,.1)}
+button{border:0;border-radius:11px;padding:14px 18px;font-weight:700;cursor:pointer;transition:.2s}
+.primary{width:100%;margin-top:11px;color:#21170b;background:linear-gradient(110deg,#d0a45b,#f2dca7);box-shadow:0 8px 24px rgba(180,130,55,.18)}
+.primary:hover{transform:translateY(-1px);filter:brightness(1.07)}
+.message{min-height:18px;color:#e9c982;font-size:12px;margin-top:10px}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:17px}
+.timebox{text-align:center;padding:13px 5px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.035)}
+.timebox strong{display:block;color:var(--gold);font:500 clamp(22px,3vw,30px) Georgia,serif}
+.timebox span{font-size:9px;color:var(--muted);letter-spacing:.13em;text-transform:uppercase}
+.deadline-date{margin-top:13px;color:var(--muted);font-size:12px}
+.history{margin-top:16px;padding:24px}
+.history-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:350px}
+th,td{text-align:left;padding:13px 10px;border-bottom:1px solid rgba(231,194,123,.12);font-size:13px}
+th{color:var(--muted);font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-weight:600}
+td:last-child,th:last-child{text-align:right}
+.delete{background:transparent;color:#d99a87;padding:6px 9px;font-size:12px}
+.delete:hover{background:rgba(217,154,135,.1)}
+.empty{text-align:center;color:var(--muted);padding:25px 8px;font-size:13px}
+footer{text-align:center;padding:34px 0 0;color:#a99b86;font:italic 14px Georgia,serif}
+.small-actions{display:flex;gap:8px}
+.ghost{background:transparent;color:var(--gold);border:1px solid var(--line);padding:8px 11px;font-size:11px}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.lower{grid-template-columns:1fr}.hero{padding-top:45px}.nav-note{display:none}}
+@media(max-width:420px){.wrap{width:min(100% - 24px,1120px)}.stats{gap:9px}.stat{padding:17px 14px;min-height:112px}.section,.history,.progress-panel{padding:19px}.countdown{gap:6px}.timebox{padding:11px 2px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <div class="brand"><div class="brand-mark">ॐ</div><span>My Sankalpam</span></div>
+  <div class="nav-note">A journey of devotion · One crore names</div>
+</nav>
+
+<header class="hero">
+  <div class="eyebrow">A sacred commitment</div>
+  <h1>Govinda <span>Koti</span></h1>
+  <p class="subtitle">One name at a time. One day at a time. A heartfelt journey towards ten million Govinda Nama smaranas.</p>
+  <div class="mantra">ॐ నమో వేంకటేశాయ</div>
+</header>
+
+<section class="stats">
+  <div class="panel stat"><div class="stat-label">Today's count</div><div class="stat-value" id="todayCount">0</div><div class="stat-sub">Nama smaranas today</div></div>
+  <div class="panel stat"><div class="stat-label">Total completed</div><div class="stat-value" id="totalCount">0</div><div class="stat-sub">Your cumulative offering</div></div>
+  <div class="panel stat"><div class="stat-label">Remaining</div><div class="stat-value" id="remainingCount">1,00,00,000</div><div class="stat-sub">Until your one-crore goal</div></div>
+</section>
+
+<section class="panel progress-panel">
+  <div class="section-head"><h2>Your sacred progress</h2><span class="percent" id="progressText">0.0000%</span></div>
+  <div class="track"><div class="fill" id="progressBar"></div></div>
+  <div class="progress-meta"><span id="completedLabel">0 completed</span><span>Goal · 1,00,00,000</span></div>
+</section>
+
+<div class="lower">
+  <section class="panel section">
+    <h2>Offer today's count</h2>
+    <p class="hint">Enter the number of Govinda Nama repetitions you completed today. You can add multiple times in a day.</p>
+    <input type="number" id="countInput" min="1" step="1" inputmode="numeric" placeholder="Enter count (e.g. 108)">
+    <button class="primary" id="addButton">Add to today's offering&nbsp; ✦</button>
+    <div class="message" id="message" aria-live="polite"></div>
+  </section>
+  <section class="panel section">
+    <h2>Deadline countdown</h2>
+    <p class="hint">Your sankalpam target date</p>
+    <div class="countdown">
+      <div class="timebox"><strong id="days">—</strong><span>Days</span></div>
+      <div class="timebox"><strong id="hours">—</strong><span>Hours</span></div>
+      <div class="timebox"><strong id="minutes">—</strong><span>Minutes</span></div>
+      <div class="timebox"><strong id="seconds">—</strong><span>Seconds</span></div>
+    </div>
+    <div class="deadline-date">10 August 2031 · Countdown ends at 11:59 PM</div>
+  </section>
+</div>
+
+<section class="panel history">
+  <div class="history-head"><h2>Daily history</h2><div class="small-actions"><button class="ghost" id="exportButton">Export backup</button></div></div>
+  <div class="table-wrap">
+    <table><thead><tr><th>Date</th><th>Daily count</th><th> </th></tr></thead><tbody id="historyBody"></tbody></table>
+    <div class="empty" id="emptyState">Your daily entries will appear here. Begin with your first offering.</div>
+  </div>
+</section>
+<footer>May every name be an offering. &nbsp; श्री गोविन्दाय नमः</footer>
+</div>
+
+<script>
+const TARGET = 10000000;
+const STORAGE_KEY = "govindaKotiRecords_v1";
+let records = [];
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+  records = Array.isArray(saved) ? saved.filter(x => x && /^\d{4}-\d{2}-\d{2}$/.test(x.date) && Number.isSafeInteger(x.count) && x.count > 0) : [];
+} catch (_) { records = []; }
+
+const fmt = n => Number(n).toLocaleString("en-IN");
+const localDateKey = d => {
+  const y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,"0"), day=String(d.getDate()).padStart(2,"0");
+  return `${y}-${m}-${day}`;
+};
+function save(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); }
+function render(){
+  const today=localDateKey(new Date());
+  const total=records.reduce((s,r)=>s+r.count,0);
+  const todayTotal=records.filter(r=>r.date===today).reduce((s,r)=>s+r.count,0);
+  const remaining=Math.max(0,TARGET-total);
+  const pct=Math.min(100,total/TARGET*100);
+  document.getElementById("todayCount").textContent=fmt(todayTotal);
+  document.getElementById("totalCount").textContent=fmt(total);
+  document.getElementById("remainingCount").textContent=fmt(remaining);
+  document.getElementById("progressBar").style.width=pct+"%";
+  document.getElementById("progressText").textContent=pct.toFixed(4)+"%";
+  document.getElementById("completedLabel").textContent=fmt(total)+" completed";
+  const body=document.getElementById("historyBody");
+  body.replaceChildren();
+  const sorted=[...records].sort((a,b)=>b.date.localeCompare(a.date));
+  document.getElementById("emptyState").style.display=sorted.length?"none":"block";
+  sorted.forEach(r=>{
+    const tr=document.createElement("tr");
+    const date=document.createElement("td"); date.textContent=new Date(r.date+"T12:00:00").toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"});
+    const count=document.createElement("td"); count.textContent=fmt(r.count);
+    const action=document.createElement("td");
+    const btn=document.createElement("button"); btn.className="delete"; btn.textContent="Remove";
+    btn.addEventListener("click",()=>removeRecord(r.date));
+    action.appendChild(btn); tr.append(date,count,action); body.appendChild(tr);
+  });
+}
+function addCount(){
+  const input=document.getElementById("countInput");
+  const count=Number(input.value);
+  const msg=document.getElementById("message");
+  if(!Number.isSafeInteger(count)||count<=0){msg.textContent="Please enter a whole number greater than zero.";return;}
+  const total=records.reduce((s,r)=>s+r.count,0);
+  if(count>TARGET-total){msg.textContent="This entry is greater than the remaining target.";return;}
+  const today=localDateKey(new Date());
+  const existing=records.find(r=>r.date===today);
+  if(existing) existing.count+=count; else records.push({date:today,count});
+  save(); render(); input.value=""; msg.textContent="Your count has been added. Govinda! 🙏";
+}
+function removeRecord(date){
+  if(!confirm("Remove the entire entry for "+date+"?")) return;
+  records=records.filter(r=>r.date!==date); save(); render();
+}
+function countdown(){
+  const deadline=new Date(2031,7,10,23,59,59);
+  let diff=Math.max(0,deadline.getTime()-Date.now());
+  const units=[Math.floor(diff/86400000),Math.floor(diff%86400000/3600000),Math.floor(diff%3600000/60000),Math.floor(diff%60000/1000)];
+  ["days","hours","minutes","seconds"].forEach((id,i)=>document.getElementById(id).textContent=String(units[i]).padStart(2,"0"));
+}
+document.getElementById("addButton").addEventListener("click",addCount);
+document.getElementById("countInput").addEventListener("keydown",e=>{if(e.key==="Enter")addCount();});
+document.getElementById("exportButton").addEventListener("click",()=>{
+  const blob=new Blob([JSON.stringify(records,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob); const a=document.createElement("a");
+  a.href=url;a.download="govinda-koti-backup.json";a.click();URL.revokeObjectURL(url);
+});
+render(); countdown(); setInterval(countdown,1000);
+</script>
+</body>
+</html>
